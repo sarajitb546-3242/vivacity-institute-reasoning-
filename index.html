@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vivacity Institute — 25 Reasoning SSC CGL/CHSL Mock</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #0f172a; color: #f8fafc; }
+    .wrap { max-width: 780px; margin: 16px auto; padding: 12px; }
+    .card { background: #1e293b; border-radius: 14px; padding: 16px; }
+    .top { position: sticky; top: 0; z-index: 10; background: #1e293b; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #334155; padding: 10px 0 12px; }
+    .meta { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+    .timer { font-size: 20px; font-weight: 800; background: #0f172a; padding: 8px 12px; border-radius: 10px; border: 1px solid #334155; white-space: nowrap; }
+    .qbox { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #334155; }
+    .q-title { margin: 0 0 10px; font-size: 16px; line-height: 1.5; }
+    .bn-sub { display: block; margin-top: 5px; font-size: 14px; font-weight: 400; color: #cbd5e1; }
+    .opt { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 12px; border-radius: 9px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 15px; line-height: 1.4; }
+    .opt-bn { display: block; margin-top: 4px; font-size: 13px; color: #94a3b8; }
+    .opt:disabled { opacity: 0.85; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .btn { padding: 12px 16px; border: 0; border-radius: 9px; font-weight: 700; font-size: 15px; }
+    .btn-submit { background: #22c55e; color: #052e16; }
+    .btn-submit:disabled { background: #475569; color: #cbd5e1; }
+    .btn-reset { background: #334155; color: #f8fafc; }
+    .result { margin-top: 16px; padding: 14px; border-radius: 10px; background: #0f172a; border: 1px solid #334155; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="top">
+        <div>
+          <h2 style="margin:0;font-size:20px;">Vivacity Institute</h2>
+          <div class="meta">25 Reasoning SSC CGL/CHSL Mock • 15:00 • +2 / -0.5</div>
+        </div>
+        <div class="timer" id="timer">15:00</div>
+      </div>
+      <div id="quiz"></div>
+      <div class="actions">
+        <button class="btn btn-submit" id="submitBtn">Submit Test</button>
+        <button class="btn btn-reset" id="resetBtn" type="button">Reset Test</button>
+      </div>
+      <div id="result" class="result" style="display:none;"></div>
+    </div>
+  </div>
+  <script>
+    const DURATION_SEC = 15 * 60;
+    const POS_MARK = 2;
+    const NEG_MARK = 0.5;
+
+    const questions = [
+      { q: "Find the missing number in the series: 2, 6, 12, 20, 30, ?", qBn: "ধারার শূন্যস্থান পূরণ করো: ২, ৬, ১২, ২০, ৩০, ?", opts: [["40","৪০"],["42","৪২"],["44","৪৪"],["46","৪৬"]], ans: 1 },
+      { q: "Find the next term in the series: 3, 7, 15, 31, 63, ?", qBn: "ধারার পরবর্তী পদটি নির্ণয় করো: ৩, ৭, ১৫, ৩১, ৬৩, ?", opts: [["125","১২৫"],["126","১২৬"],["127","১২৭"],["129","১২৯"]], ans: 2 },
+      { q: "Complete the letter series: AZ, BY, CX, DW, ?", qBn: "অক্ষর ধারাটি সম্পূর্ণ করো: AZ, BY, CX, DW, ?", opts: [["EV","EV"],["EU","EU"],["FV","FV"],["FU","FU"]], ans: 0 },
+      { q: "In a certain code, ROAD is written as URDG. How is SWAN written in that code?", qBn: "একটি সাংকেতিক ভাষায় ROAD-কে URDG লেখা হলে, SWAN-কে কী লেখা হবে?", opts: [["VZDQ","VZDQ"],["VYDQ","VYDQ"],["VZCP","VZCP"],["WZDQ","WZDQ"]], ans: 0 },
+      { q: "If CAT = 24 and DOG = 26, what is the code for FOX?", qBn: "যদি CAT = 24 এবং DOG = 26 হয়, তবে FOX-এর কোড কত?", opts: [["42","৪২"],["45","৪৫"],["48","৪৮"],["51","৫১"]], ans: 1 },
+      { q: "Select the odd number pair out.", qBn: "বেমানান সংখ্যাজোড়াটি বেছে নাও।", opts: [["12 : 144","১২ : ১৪৪"],["15 : 225","১৫ : ২২৫"],["17 : 289","১৭ : ২৮৯"],["19 : 381","১৯ : ৩৮১"]], ans: 3 },
+      { q: "Thermometer : Temperature :: Barometer : ?", qBn: "থার্মোমিটার : তাপমাত্রা :: ব্যারোমিটার : ?", opts: [["Humidity","আদ্রতা"],["Pressure","চাপ"],["Rainfall","বৃষ্টিপাত"],["Wind speed","বায়ুর গতি"]], ans: 1 },
+      { q: "Pointing to a photograph, Ravi said, 'She is the daughter of my grandfather's only son.' How is the girl related to Ravi?", qBn: "একটি ছবির দিকে তাকিয়ে রবি বলল, 'সে আমার ঠাকুরদার একমাত্র ছেলের মেয়ে।' মেয়েটি রবির কে হয়?", opts: [["Cousin","কাজিন"],["Sister","বোন"],["Niece","ভাইঝি/ভাগ্নি"],["Aunt","পিসি/মাসি"]], ans: 1 },
+      { q: "A is B's brother. C is A's mother. D is C's father. E is B's son. How is D related to E?", qBn: "A হলো B-এর ভাই। C হলো A-এর মা। D হলো C-এর বাবা। E হলো B-এর ছেলে। D-এর সাথে E-এর সম্পর্ক কী?", opts: [["Grandfather","দাদু/ঠাকুরদা"],["Great-grandfather","প্রপিতামহ"],["Uncle","কাকা/মামা"],["Father","বাবা"]], ans: 1 },
+      { q: "Rohan walks 10 km North, turns right and walks 6 km, then turns right again and walks 10 km. How far is he from the starting point?", qBn: "রোহন উত্তরে ১০ কিমি হেঁটে ডানে ঘুরে ৬ কিমি গেল, তারপর আবার ডানে ঘুরে ১০ কিমি গেল। শুরুর জায়গা থেকে সে কত দূরে?", opts: [["4
